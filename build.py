@@ -477,6 +477,18 @@ def nam_section() -> str:
     return "".join(out)
 
 
+def ops_section() -> str:
+    """12-10 대표님: 인스타그램 운영 — 운영 아이디 · 로그인 기기 · 인스타 프로필/구글/틱톡/스레드 체크 (직원 확인용, 구글 이메일 가림)."""
+    try:
+        sys.path.insert(0, r"C:\Users\user\비서\이지")
+        import ig_ops
+        body = ig_ops.section_html(mask=True)
+    except Exception as ex:
+        body = f'<div class="sub">운영 계정 표를 못 읽음: {e(type(ex).__name__)}</div>'
+    return ('<div class="hero"><h2>인스타그램 운영 계정</h2><div class="sub">운영 중인 아이디, 로그인된 기기, 아이디마다 만든 '
+            '인스타 프로필 · 구글 · 틱톡 · 스레드를 확인하는 곳입니다. 바뀐 게 있으면 맨 아래 엑셀을 고쳐 주세요 (30분 안에 반영).</div></div>' + body)
+
+
 # ───────────────────────────────────────────────────────────────── 페이지 ──
 def render() -> str:
     now = dt.datetime.now()
@@ -486,9 +498,9 @@ def render() -> str:
             '<div class="top"><div class="topin"><h1>계정 업로드 플랜</h1>'
             f'<div class="gen">갱신 {now:%m/%d %H:%M} · 매일 18:00 자동</div><div class="tabs">'
             '<button class="tab" data-t="park">박미경<span class="c"></span></button><button class="tab" data-t="harin">하린<span class="c"></span></button>'
-            '<button class="tab" data-t="nam">남자 AI<span class="c"></span></button></div></div></div>'
+            '<button class="tab" data-t="nam">남자 AI<span class="c"></span></button><button class="tab" data-t="ops">운영 계정</button></div></div></div>'
             f'<div class="wrap"><section class="pane" id="park">{park_section()}</section><section class="pane" id="harin">{harin_section()}</section>'
-            f'<section class="pane" id="nam">{nam_section()}</section>'
+            f'<section class="pane" id="nam">{nam_section()}</section><section class="pane" id="ops">{ops_section()}</section>'
             f'<div class="sub" style="margin:28px 0 10px">웹 주소 <a href="{PAGES_URL}">{PAGES_URL}</a> · 박미경 = Claude가 올림(연결 승인 후) · 하린·남자 AI = 직접 올림 · 폴더·글·기록은 자동 준비</div></div>'
             f'<div id="toast" class="toast"></div><script>{JS}</script></body></html>')
 
